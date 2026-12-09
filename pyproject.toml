@@ -1,0 +1,24 @@
+[project]
+name = "donetick-mailer"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Stefan Maier", email = "stefan.maier@formled.com" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "dotenv>=0.9.9",
+    "fastapi>=0.166.0",
+    "httpx>=0.29.0",
+    "pydantic>=2.14.4",
+    "rich>=15.0.0",
+    "uvicorn>=0.56.0",
+]
+
+[project.scripts]
+donetick-mailer = "donetick_mailer:main"
+
+[build-system]
+requires = ["uv_build>=0.13.7,<0.14.0"]
+build-backend = "uv_build"
