@@ -2,7 +2,7 @@ services:
   donetick-mailer:
     build: .
     ports:
-      - "${PORT:?PORT is required}:${PORT:?PORT is required}"
+      - "${MAILER_PORT:?MAILER_PORT is required}:${MAILER_PORT:?MAILER_PORT is required}"
     environment:
       DONETICK_BASE_URL: ${DONETICK_BASE_URL:?DONETICK_BASE_URL is required}
       DONETICK_API_KEY: ${DONETICK_API_KEY:?DONETICK_API_KEY is required}
@@ -14,5 +14,7 @@ services:
       SMTP_FROM: ${SMTP_FROM:?SMTP_FROM is required}
       WEBHOOK_TOKEN: ${WEBHOOK_TOKEN:?WEBHOOK_TOKEN is required}
       HOST: ${HOST:?HOST is required}
-      PORT: ${PORT:?PORT is required}
+      # The process reads PORT. The host variable is MAILER_PORT so a shared
+      # .env can keep Donetick's PORT.
+      PORT: ${MAILER_PORT:?MAILER_PORT is required}
       LOG_LEVEL: ${LOG_LEVEL:?LOG_LEVEL is required}
